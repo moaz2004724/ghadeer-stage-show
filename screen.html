@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>شاشة البث المباشر — حفل تدشين تطبيق غدير الرياضية</title>
+<style>
+  @font-face {
+    font-family: 'Alexandria';
+    src: url('assets/Alexandria-VariableFont_wght.ttf') format('truetype');
+    font-weight: 100 900;
+    font-style: normal;
+  }
+
+  :root {
+    --crimson: #B40836;
+    --crimson-deep: #8C0528;
+    --bright: #EA2546;
+    --soft: #FBF0F3;
+    --soft-border: #EAD0D8;
+    --charcoal: #19181E;
+    --muted: #686973;
+    --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-curtain: cubic-bezier(0.76, 0, 0.24, 1);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background: #111015;
+    font-family: 'Alexandria', sans-serif;
+    direction: rtl;
+    user-select: none;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #viewport-wrap {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Fixed 1920x1080 Logical Broadcast Stage scaled mathematically to any screen */
+  #stage {
+    width: 1920px;
+    height: 1080px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    flex-shrink: 0;
+    overflow: hidden;
+    background: #FFFFFF;
+    transform-origin: center center;
+    transform: translate(-50%, -50%) scale(1);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: background 0.55s var(--ease-expo);
+  }
+  #stage.theme-crimson { background: var(--crimson); }
+  #stage.theme-charcoal { background: var(--charcoal); }
+
+  /* Subtle Breathing Brand Concentric Rings */
+  .bg-rings {
+    position: absolute;
+    pointer-events: none;
+    z-index: 1;
+    animation: ringBreathe 11s ease-in-out infinite;
+  }
+  .bg-rings.left { left: -270px; top: 48%; width: 920px; height: 920px; transform: translateY(-50%); }
+  .bg-rings.right { right: -330px; top: 48%; width: 820px; height: 820px; transform: translateY(-50%); animation-delay: -5.5s; }
+
+  @keyframes ringBreathe {
+    0%, 100% { transform: translateY(-50%) scale(1); }
+    50% { transform: translateY(-50%) scale(1.045); }
+  }
+
+  /* =========================================================
+     TOP BAR: 3 SYMMETRIC OFFICIAL LOGOS
+     ========================================================= */
+  #top-bar {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    height: 98px;
+    padding: 0 84px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    border-bottom: 1.5px solid #F1DFE4;
+    background: rgba(255, 255, 255, 0.96);
+    flex-shrink: 0;
+    transition: opacity 0.45s ease, transform 0.55s var(--ease-expo);
+  }
+  #stage.theme-crimson #top-bar,
+  #stage.theme-charcoal #top-bar {
+    opacity: 0;
+    pointer-events: none;
+    position: absolute;
+    top: 0;
+  }
+  .tb-right { justify-self: start; display: flex; align-items: center; }
+  .tb-right img { height: 56px; width: auto; display: block; }
+  .tb-center { justify-self: center; }
+  .tb-center img { height: 60px; width: auto; display: block; }
+  .tb-left { justify-self: end; }
+  .tb-left img { height: 50px; width: auto; display: block; }
+
+  /* =========================================================
+     MAIN STAGE CONTENT AREA
+     ========================================================= */
+  #content-stage {
+    position: relative;
+    z-index: 8;
+    flex: 1;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 96px;
+    min-height: 0;
+  }
+
+  /* Reusable Staggered Entrance Animations */
+  .anim-up {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: slideUpIn 0.78s var(--ease-expo) forwards;
+    animation-delay: var(--d, 0ms);
+  }
+  .anim-scale {
+    opacity: 0;
+    transform: scale(0.86);
+    animation: scaleIn 0.82s var(--ease-expo) forwards;
+    animation-delay: var(--d, 0ms);
+  }
+  .anim-line {
+    transform: scaleX(0);
+    transform-origin: center;
+    animation: lineGrow 0.75s var(--ease-expo) forwards;
+    animation-delay: var(--d, 160ms);
+  }
+  .anim-line-rtl {
+    transform: scaleX(0);
+    transform-origin: right center;
+    animation: lineGrow 0.75s var(--ease-expo) forwards;
+    animation-delay: var(--d, 160ms);
+  }
+  @keyframes slideUpIn {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes scaleIn {
+    to { opacity: 1; transform: scale(1); }
+  }
+  @keyframes lineGrow {
+    to { transform: scaleX(1); }
+  }
+
+  /* ---------- MODE 1: SEGMENT CENTERED (NO PHOTO) ---------- */
+  .seg-centered {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    max-width: 1460px;
+    gap: 22px;
+  }
+  .icon-orbit {
+    position: relative;
+    width: 196px;
+    height: 196px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 6px;
+  }
+  .icon-pulse {
+    position: absolute;
+    width: 158px;
+    height: 158px;
+    border-radius: 42px;
+    border: 2px solid var(--crimson);
+    opacity: 0;
+    animation: pulseRing 3.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+  .icon-pulse.p2 { animation-delay: 1.7s; }
+  @keyframes pulseRing {
+    0% { transform: scale(1); opacity: 0.34; }
+    100% { transform: scale(1.48); opacity: 0; }
+  }
+  .icon-squircle {
+    position: relative;
+    z-index: 2;
+    width: 158px;
+    height: 158px;
+    border-radius: 42px;
+    background: var(--soft);
+    border: 2px solid var(--soft-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--crimson);
+  }
+  .icon-squircle svg.ph-icon {
+    width: 84px;
+    height: 84px;
+    display: block;
+    animation: gentleFloat 4.4s ease-in-out infinite;
+  }
+  @keyframes gentleFloat {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-7px) scale(1.04); }
+  }
+
+  .seg-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 9px 28px;
+    border-radius: 999px;
+    background: var(--soft);
+    border: 1.5px solid var(--soft-border);
+    color: var(--crimson);
+    font-size: 22px;
+    font-weight: 700;
+  }
+  .seg-badge svg.ph-icon { width: 26px; height: 26px; }
+  .seg-title-center {
+    font-size: 62px;
+    font-weight: 800;
+    color: var(--charcoal);
+    line-height: 1.38;
+  }
+  .seg-accent-center {
+    width: 110px;
+    height: 4px;
+    border-radius: 99px;
+    background: linear-gradient(270deg, var(--crimson), var(--bright));
+  }
+  .seg-sub-center {
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--muted);
+    line-height: 1.5;
+    max-width: 1200px;
+  }
+  .seg-speaker-center {
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--crimson);
+  }
+
+  /* ---------- MODE 2: SPEAKER / SEGMENT WITH PHOTO ---------- */
+  .seg-with-photo {
+    width: 100%;
+    max-width: 1520px;
+    display: grid;
+    grid-template-columns: 1.35fr 0.85fr;
+    align-items: center;
+    gap: 72px;
+  }
+  .sp-text-col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: right;
+    gap: 20px;
+  }
+  .sp-title {
+    font-size: 56px;
+    font-weight: 800;
+    color: var(--charcoal);
+    line-height: 1.32;
+  }
+  .sp-accent-line {
+    width: 118px;
+    height: 4.5px;
+    border-radius: 99px;
+    background: linear-gradient(270deg, var(--crimson), var(--bright));
+  }
+  .sp-name {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--crimson);
+    line-height: 1.4;
+  }
+  .sp-role {
+    font-size: 23px;
+    font-weight: 500;
+    color: var(--muted);
+    line-height: 1.48;
+  }
+
+  .sp-photo-col {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .photo-shell {
+    position: relative;
+    width: 375px;
+    height: 445px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: photoFloat 6.5s ease-in-out infinite;
+  }
+  @keyframes photoFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  .photo-halo {
+    position: absolute;
+    inset: -14px;
+    border-radius: 46px;
+    border: 2px solid #EED0D9;
+    animation: haloPulse 4.5s ease-in-out infinite;
+  }
+  .photo-halo-2 {
+    position: absolute;
+    inset: -28px;
+    border-radius: 56px;
+    border: 1.5px solid #F6E4E9;
+    animation: haloPulse 4.5s ease-in-out infinite 2.2s;
+  }
+  @keyframes haloPulse {
+    0%, 100% { transform: scale(1); opacity: 0.9; }
+    50% { transform: scale(1.03); opacity: 0.45; }
+  }
+  .photo-frame {
+    position: relative;
+    z-index: 2;
+    width: 375px;
+    height: 445px;
+    border-radius: 38px;
+    overflow: hidden;
+    background: #F6F2F4;
+    border: 4px solid #FFFFFF;
+    box-shadow: 0 24px 60px rgba(25, 24, 30, 0.12), 0 0 0 1.5px #E8C5CF;
+    clip-path: inset(100% 0 0 0 round 38px);
+    animation: photoReveal 0.95s var(--ease-expo) 100ms forwards;
+  }
+  @keyframes photoReveal {
+    to { clip-path: inset(0 0 0 0 round 38px); }
+  }
+  .photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transform: scale(1.07);
+    animation: photoZoomSettle 1.4s var(--ease-expo) 100ms forwards;
+  }
+  .photo-frame img.pos-top { object-position: center 14%; }
+  .photo-frame img.pos-center { object-position: center center; }
+  @keyframes photoZoomSettle {
+    to { transform: scale(1); }
+  }
+  .photo-corner-bar {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 8px;
+    background: linear-gradient(270deg, var(--crimson), var(--bright));
+    z-index: 3;
+  }
+
+  /* ---------- MODE 3: INTERMISSION BUMPER (الفاصل — BIG EVENT NAME + SPONSORS) ---------- */
+  .bumper-view {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 20px;
+    max-width: 1560px;
+  }
+  .bumper-kicker {
+    display: inline-block;
+    padding: 8px 30px;
+    border-radius: 999px;
+    background: var(--soft);
+    border: 1.5px solid var(--soft-border);
+    color: var(--crimson);
+    font-size: 20px;
+    font-weight: 700;
+  }
+  .bumper-title {
+    font-size: 74px;
+    font-weight: 800;
+    color: var(--crimson);
+    line-height: 1.24;
+    letter-spacing: -0.5px;
+  }
+  .bumper-sub {
+    font-size: 27px;
+    font-weight: 700;
+    color: var(--charcoal);
+    line-height: 1.45;
+  }
+  .bumper-line {
+    width: 150px;
+    height: 4.5px;
+    border-radius: 99px;
+    background: linear-gradient(270deg, var(--crimson), var(--bright));
+    margin: 4px 0;
+  }
+  .bumper-meta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .bumper-meta .dot { color: var(--crimson); font-weight: 800; }
+
+  /* ---------- MODE 4: OPENING SCREEN (TITLE + APP EMBLEM + 3 QRs) ---------- */
+  .opening-view {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 22px;
+  }
+  .op-title {
+    font-size: 54px;
+    font-weight: 800;
+    color: var(--crimson);
+    line-height: 1.22;
+  }
+  .op-sub {
+    font-size: 23px;
+    font-weight: 700;
+    color: var(--charcoal);
+  }
+  .op-strip {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 34px;
+    padding: 16px 32px;
+    background: #FFFFFF;
+    border: 1.5px solid #EFE0E5;
+    border-radius: 26px;
+    box-shadow: 0 12px 34px rgba(180, 8, 54, 0.05);
+  }
+  .op-app {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .op-app-tile {
+    width: 118px;
+    height: 118px;
+    border-radius: 26px;
+    background: var(--crimson);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .op-app-tile img { width: 70px; height: auto; display: block; }
+  .op-app-txt {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: right;
+    gap: 5px;
+  }
+  .op-app-name { font-size: 24px; font-weight: 800; color: var(--charcoal); }
+  .op-app-hint { font-size: 16px; font-weight: 700; color: var(--crimson); }
+  .op-app-sub { font-size: 13.5px; font-weight: 500; color: var(--muted); }
+  .op-div { width: 1.5px; height: 116px; background: #ECD4DC; }
+  .op-qrs { display: flex; align-items: stretch; gap: 20px; }
+  .op-qr-card {
+    background: #FFFFFF;
+    border: 1.5px solid #EBD0D8;
+    border-top: 4.5px solid var(--crimson);
+    border-radius: 16px;
+    padding: 10px 14px 9px 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    min-width: 152px;
+  }
+  .op-qr-card img { width: 110px; height: 110px; display: block; image-rendering: pixelated; }
+  .op-qr-m { font-size: 15px; font-weight: 800; color: var(--charcoal); }
+  .op-qr-s {
+    font-size: 12px; font-weight: 700; color: var(--crimson);
+    background: var(--soft); padding: 2px 10px; border-radius: 999px;
+  }
+
+  /* ---------- MODE 5: LAUNCH SPOTLIGHT (FULL CRIMSON HERO) ---------- */
+  .launch-view {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #FFFFFF;
+    gap: 28px;
+    position: relative;
+  }
+  .launch-orbit {
+    position: relative;
+    width: 240px;
+    height: 240px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .launch-ring {
+    position: absolute;
+    width: 192px;
+    height: 192px;
+    border-radius: 52px;
+    border: 2.5px solid rgba(255, 255, 255, 0.6);
+    animation: pulseRing 3s ease-out infinite;
+  }
+  .launch-ring.r2 { animation-delay: 1.5s; }
+  .launch-card {
+    position: relative;
+    z-index: 2;
+    width: 192px;
+    height: 192px;
+    border-radius: 52px;
+    background: #96052C;
+    border: 2.5px solid rgba(255, 255, 255, 0.38);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: gentleFloat 4.2s ease-in-out infinite;
+  }
+  .launch-card img { width: 112px; height: auto; display: block; }
+  .launch-rocket {
+    position: absolute;
+    top: 8px; left: 8px;
+    width: 64px; height: 64px;
+    border-radius: 20px;
+    background: #FFFFFF;
+    color: var(--crimson);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 3;
+    animation: rocketBob 2.4s ease-in-out infinite;
+  }
+  .launch-rocket svg.ph-icon { width: 38px; height: 38px; }
+  @keyframes rocketBob {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(-4px, -6px); }
+  }
+  .launch-pill {
+    display: inline-block;
+    padding: 10px 30px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1.5px solid rgba(255, 255, 255, 0.34);
+    font-size: 22px;
+    font-weight: 700;
+    color: #FFFFFF;
+  }
+  .launch-title {
+    font-size: 70px;
+    font-weight: 800;
+    color: #FFFFFF;
+    line-height: 1.3;
+  }
+  .launch-sub {
+    font-size: 26px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.88);
+  }
+
+  /* ---------- MODE 6: OUTRO (DEEP CHARCOAL) ---------- */
+  .outro-view {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #FFFFFF;
+    gap: 26px;
+  }
+  .outro-logo { height: 120px; width: auto; display: block; }
+  .outro-line { width: 140px; height: 4px; background: var(--bright); border-radius: 99px; }
+  .outro-title { font-size: 48px; font-weight: 700; color: #FFFFFF; line-height: 1.48; max-width: 1320px; }
+  .outro-sub { font-size: 24px; font-weight: 500; color: #CFCED6; }
+  .outro-dock {
+    margin-top: 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 50px;
+    background: #FFFFFF;
+    padding: 16px 48px;
+    border-radius: 999px;
+  }
+  .outro-dock img.d-ca { height: 50px; width: auto; display: block; }
+  .outro-dock img.d-gh { height: 54px; width: auto; display: block; }
+  .outro-dock img.d-tm { height: 46px; width: auto; display: block; }
+  .outro-dock .d-sep { width: 1.5px; height: 32px; background: #E7DCE0; }
+
+  /* =========================================================
+     BOTTOM ANIMATED SPONSOR BAR — INLINE RIGHT LABEL (IMAGE 4 STYLE!)
+     ========================================================= */
+  #sponsor-footer {
+    position: relative;
+    z-index: 12;
+    width: 100%;
+    background: #FFFFFF;
+    border-top: 1.5px solid #F2E4E8;
+    padding: 16px 76px 32px 76px;
+    flex-shrink: 0;
+    transition: opacity 0.45s ease, transform 0.5s var(--ease-expo);
+  }
+  #sponsor-footer.hidden-bar {
+    display: none;
+  }
+  #stage.theme-crimson #sponsor-footer,
+  #stage.theme-charcoal #sponsor-footer {
+    display: none;
+  }
+
+  /* ALL 3 ROWS MODE (Bumper / Opening / Full Sponsor Footer) */
+  .sp-all-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+  }
+  .sp-inline-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    width: 100%;
+    opacity: 0;
+    transform: translateY(14px);
+    animation: slideUpIn 0.7s var(--ease-expo) forwards;
+    animation-delay: var(--rd, 0ms);
+  }
+  .sp-inline-label {
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--charcoal);
+    white-space: nowrap;
+    flex-shrink: 0;
+    min-width: 146px;
+    text-align: right;
+  }
+  .sp-inline-logos {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 36px;
+    flex-wrap: nowrap;
+  }
+  .sp-inline-logos.row-participants { gap: 28px; }
+  .sp-inline-logos.row-partners { gap: 50px; }
+  .sp-inline-logos.row-media { gap: 40px; }
+  .sp-inline-logos img {
+    display: block;
+    width: auto;
+    object-fit: contain;
+    transition: transform 0.4s ease;
+  }
+  .sp-inline-logos img.h-wide { height: 42px; }
+  .sp-inline-logos img.h-med  { height: 50px; }
+  .sp-inline-logos img.h-sq   { height: 54px; }
+
+  /* ROTATING SINGLE-ROW MODE (Ultra-Simple, Zero Clutter on Segment Slides!) */
+  .sp-rot-wrap {
+    position: relative;
+    height: 76px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .sp-rot-slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 36px;
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.65s var(--ease-expo), transform 0.65s var(--ease-expo);
+    pointer-events: none;
+  }
+  .sp-rot-slide.active {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .sp-rot-slide .sp-inline-label {
+    font-size: 21px;
+    color: var(--charcoal);
+    min-width: auto;
+    padding-left: 16px;
+    border-left: 2px solid #EED1DA;
+  }
+  .sp-rot-slide .sp-inline-logos img.h-wide { height: 48px; }
+  .sp-rot-slide .sp-inline-logos img.h-med  { height: 56px; }
+  .sp-rot-slide .sp-inline-logos img.h-sq   { height: 60px; }
+
+  .sp-rot-dots {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    gap: 7px;
+  }
+  .sp-rot-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 99px;
+    background: #E8CFD6;
+    transition: all 0.4s var(--ease-expo);
+  }
+  .sp-rot-dot.active {
+    width: 24px;
+    background: var(--crimson);
+  }
+
+  /* =========================================================
+     SIGNATURE BOTTOM SLANTED RIBBON & TRANSITION CURTAIN
+     ========================================================= */
+  .rib-bright {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 22px;
+    background: var(--bright);
+    clip-path: polygon(0% 58%, 100% 0%, 100% 100%, 0% 100%);
+    z-index: 25;
+  }
+  .rib-crimson {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 14px;
+    background: var(--crimson);
+    clip-path: polygon(0% 54%, 100% 0%, 100% 100%, 0% 100%);
+    z-index: 26;
+  }
+
+  /* Brand Curtain Sweep Overlay for Broadcast Transitions */
+  #curtain {
+    position: absolute;
+    inset: 0;
+    z-index: 50;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .curtain-band {
+    position: absolute;
+    top: -10%;
+    bottom: -10%;
+    width: 130%;
+    left: -15%;
+    transform: translateX(115%) skewX(-10deg);
+  }
+  .curtain-band.c1 { background: var(--bright); }
+  .curtain-band.c2 { background: var(--crimson); }
+  .curtain-band.c3 { background: var(--charcoal); }
+
+  #curtain.sweeping .c1 { animation: curtainSweep 0.88s var(--ease-curtain) 0ms forwards; }
+  #curtain.sweeping .c2 { animation: curtainSweep 0.88s var(--ease-curtain) 55ms forwards; }
+  #curtain.sweeping .c3 { animation: curtainSweep 0.88s var(--ease-curtain) 110ms forwards; }
+  @keyframes curtainSweep {
+    0%   { transform: translateX(118%) skewX(-8deg); }
+    46%  { transform: translateX(0%) skewX(-8deg); }
+    54%  { transform: translateX(0%) skewX(-8deg); }
+    100% { transform: translateX(-118%) skewX(-8deg); }
+  }
+
+  /* Soft Fade Overlay */
+  #fade-veil {
+    position: absolute;
+    inset: 0;
+    background: #FFFFFF;
+    z-index: 48;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.28s ease;
+  }
+  #fade-veil.on { opacity: 1; }
+
+  /* Celebration Particles Canvas (Launch Moment Trigger) */
+  #fx-canvas {
+    position: absolute;
+    inset: 0;
+    width: 1920px;
+    height: 1080px;
+    z-index: 45;
+    pointer-events: none;
+  }
+
+  /* Auto-Hiding Fullscreen Control Pill (Hidden in Preview Iframe & Idle Mouse) */
+  #fs-bar {
+    position: fixed;
+    top: 18px;
+    left: 18px;
+    z-index: 999;
+    display: flex;
+    gap: 8px;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+  body.mouse-active #fs-bar { opacity: 1; }
+  body.is-preview #fs-bar { display: none !important; }
+  .fs-btn {
+    border: none;
+    background: rgba(25, 24, 30, 0.82);
+    color: #FFFFFF;
+    font-family: 'Alexandria', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 9px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+  }
+  .fs-btn:hover { background: var(--crimson); }
+</style>
+</head>
+<body>
+<div id="fs-bar">
+  <button class="fs-btn" id="btn-fs">⛶ ملء الشاشة (F)</button>
+</div>
+
+<div id="viewport-wrap">
+  <div id="stage">
+    <!-- Subtle Living Brand Concentric Arcs -->
+    <svg class="bg-rings left" id="rings-l" viewBox="0 0 800 800" fill="none">
+      <circle cx="400" cy="400" r="190" stroke="#B40836" stroke-opacity="0.065" stroke-width="2"/>
+      <circle cx="400" cy="400" r="260" stroke="#B40836" stroke-opacity="0.05" stroke-width="2"/>
+      <circle cx="400" cy="400" r="330" stroke="#B40836" stroke-opacity="0.038" stroke-width="2"/>
+      <circle cx="400" cy="400" r="395" stroke="#B40836" stroke-opacity="0.025" stroke-width="2"/>
+    </svg>
+    <svg class="bg-rings right" id="rings-r" viewBox="0 0 800 800" fill="none">
+      <circle cx="400" cy="400" r="200" stroke="#B40836" stroke-opacity="0.05" stroke-width="2"/>
+      <circle cx="400" cy="400" r="285" stroke="#B40836" stroke-opacity="0.035" stroke-width="2"/>
+      <circle cx="400" cy="400" r="370" stroke="#B40836" stroke-opacity="0.022" stroke-width="2"/>
+    </svg>
+
+    <!-- Persistent Symmetric 3-Logo Top Header -->
+    <header id="top-bar">
+      <div class="tb-right"><img src="assets/header_community_activities.png" alt="فعاليات المجتمع"></div>
+      <div class="tb-center"><img src="assets/ghadeer_crimson.png" alt="نادي غدير"></div>
+      <div class="tb-left"><img src="assets/sponsors/01_tamayoz.png" alt="مركز التميز للتوحد"></div>
+    </header>
+
+    <!-- Dynamic Center Content Stage -->
+    <main id="content-stage"></main>
+
+    <!-- Dynamic Inline-Label Sponsor Footer -->
+    <footer id="sponsor-footer"></footer>
+
+    <!-- Celebration FX Canvas -->
+    <canvas id="fx-canvas" width="1920" height="1080"></canvas>
+
+    <!-- Transitions -->
+    <div id="fade-veil"></div>
+    <div id="curtain">
+      <div class="curtain-band c1"></div>
+      <div class="curtain-band c2"></div>
+      <div class="curtain-band c3"></div>
+    </div>
+
+    <!-- Signature Bottom Dual-Tone Ribbon -->
+    <div class="rib-bright"></div>
+    <div class="rib-crimson"></div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script>
+(() => {
+  const params = new URLSearchParams(location.search);
+  const isPreview = params.get('preview') === '1';
+  if (isPreview) document.body.classList.add('is-preview');
+
+  const stage = document.getElementById('stage');
+  const contentStage = document.getElementById('content-stage');
+  const sponsorFooter = document.getElementById('sponsor-footer');
+  const curtain = document.getElementById('curtain');
+  const fadeVeil = document.getElementById('fade-veil');
+  const ringsL = document.getElementById('rings-l');
+  const ringsR = document.getElementById('rings-r');
+
+  let state = {
+    slide: window.GHADEER_DATA.defaultSlides[0],
+    sponsorMode: 'rotate',      // 'rotate' | 'all' | 'hidden'
+    transitionMode: 'curtain',  // 'curtain' | 'fade'
+  };
+
+  let rotIndex = 0;
+  let rotTimer = null;
+  let lastFooterModeKey = '';
+
+  // 1. Scale 1920x1080 stage smoothly to fill any viewport cleanly
+  function fitStage() {
+    const sx = window.innerWidth / 1920;
+    const sy = window.innerHeight / 1080;
+    const sc = Math.min(sx, sy);
+    stage.style.transform = `translate(-50%, -50%) scale(${sc})`;
+  }
+  window.addEventListener('resize', fitStage);
+  fitStage();
+
+  // 2. Escape HTML cleanly
+  const esc = (s) => String(s || '')
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+  // 3. Render Sponsor Bar (Inline Right Labels exactly like Reference Image 4!)
+  function renderSponsors(effectiveMode, forceAnim) {
+    if (effectiveMode === 'hidden') {
+      sponsorFooter.classList.add('hidden-bar');
+      clearInterval(rotTimer); rotTimer = null;
+      lastFooterModeKey = 'hidden';
+      return;
+    }
+    sponsorFooter.classList.remove('hidden-bar');
+
+    if (effectiveMode === 'all') {
+      clearInterval(rotTimer); rotTimer = null;
+      if (lastFooterModeKey !== 'all' || forceAnim) {
+        const groups = window.GHADEER_DATA.sponsorGroups;
+        sponsorFooter.innerHTML = `<div class="sp-all-wrap">` + groups.map((g, idx) => `
+          <div class="sp-inline-row" style="--rd: ${160 + idx * 110}ms;">
+            <span class="sp-inline-label">${esc(g.label)}</span>
+            <div class="sp-inline-logos row-${g.id}">
+              ${g.logos.map(l => `<img src="${l.src}" alt="${esc(l.alt)}" class="${l.cls}">`).join('')}
+            </div>
+          </div>
+        `).join('') + `</div>`;
+        lastFooterModeKey = 'all';
+      }
+      return;
+    }
+
+    // Smooth single-row rotating sponsors ('rotate') — Pure Simple Zero Clutter!
+    if (lastFooterModeKey !== 'rotate') {
+      const groups = window.GHADEER_DATA.sponsorGroups;
+      sponsorFooter.innerHTML = `
+        <div class="sp-rot-wrap">
+          ${groups.map((g, idx) => `
+            <div class="sp-rot-slide ${idx === rotIndex ? 'active' : ''}" data-ri="${idx}">
+              <span class="sp-inline-label">${esc(g.label)}</span>
+              <div class="sp-inline-logos row-${g.id}">
+                ${g.logos.map(l => `<img src="${l.src}" alt="${esc(l.alt)}" class="${l.cls}">`).join('')}
+              </div>
+            </div>
+          `).join('')}
+          <div class="sp-rot-dots">
+            ${groups.map((_, idx) => `<span class="sp-rot-dot ${idx === rotIndex ? 'active' : ''}" data-di="${idx}"></span>`).join('')}
+          </div>
+        </div>`;
+      lastFooterModeKey = 'rotate';
+      clearInterval(rotTimer);
+      rotTimer = setInterval(() => {
+        rotIndex = (rotIndex + 1) % groups.length;
+        sponsorFooter.querySelectorAll('.sp-rot-slide').forEach((el, i) => el.classList.toggle('active', i === rotIndex));
+        sponsorFooter.querySelectorAll('.sp-rot-dot').forEach((el, i) => el.classList.toggle('active', i === rotIndex));
+      }, 5500);
+    }
+  }
+
+  // 4. Update ring colors to match canvas theme
+  function applyTheme(mode) {
+    stage.classList.remove('theme-crimson', 'theme-charcoal');
+    const ringColor = mode === 'launch' ? '#FFFFFF' : '#B40836';
+    const ringOp = mode === 'launch' ? '0.14' : (mode === 'outro' ? '0.24' : '0.055');
+    [ringsL, ringsR].forEach(svg => {
+      svg.querySelectorAll('circle').forEach((c, i) => {
+        c.setAttribute('stroke', ringColor);
+        c.setAttribute('stroke-opacity', String(Math.max(0.02, parseFloat(ringOp) - i * 0.012)));
+      });
+    });
+    if (mode === 'launch') stage.classList.add('theme-crimson');
+    if (mode === 'outro') stage.classList.add('theme-charcoal');
+  }
+
+  // 5. Render Slide Markup into Stage
+  function renderSlideImmediate(slide, sponsorMode, forceFooterAnim) {
+    const mode = slide.mode || 'segment';
+    applyTheme(mode);
+
+    const iconSvg = window.GHADEER_DATA.icons[slide.icon] || window.GHADEER_DATA.icons.sparkle;
+
+    if (mode === 'opening') {
+      contentStage.innerHTML = `
+        <div class="opening-view">
+          <h1 class="op-title anim-up" style="--d: 60ms;">${esc(slide.title || 'حفل تدشين تطبيق غدير الرياضية')}</h1>
+          ${slide.subtitle ? `<div class="op-sub anim-up" style="--d: 140ms;">${esc(slide.subtitle)}</div>` : ''}
+          <div class="op-strip anim-up" style="--d: 220ms;">
+            <div class="op-app">
+              <div class="op-app-tile"><img src="assets/ghadeer_emblem_white.png" alt="تطبيق غدير"></div>
+              <div class="op-app-txt">
+                <div class="op-app-name">تطبيق غدير الرياضية</div>
+                <div class="op-app-hint">امسح الرمز للتحميل المباشر</div>
+                <div class="op-app-sub">متاح على App Store و Google Play</div>
+              </div>
+            </div>
+            <div class="op-div"></div>
+            <div class="op-qrs">
+              <div class="op-qr-card">
+                <img src="assets/qr_app_ios.png" alt="iOS">
+                <div class="op-qr-m">تطبيق غدير</div>
+                <div class="op-qr-s" dir="ltr">iOS · App Store</div>
+              </div>
+              <div class="op-qr-card">
+                <img src="assets/qr_app_android.png" alt="Android">
+                <div class="op-qr-m">تطبيق غدير</div>
+                <div class="op-qr-s" dir="ltr">Android · Google Play</div>
+              </div>
+              <div class="op-qr-card">
+                <img src="assets/qr_front_3_social.png" alt="وسائل التواصل">
+                <div class="op-qr-m">وسائل التواصل</div>
+                <div class="op-qr-s">حسابات النادي</div>
+              </div>
+            </div>
+          </div>
+        </div>`;
+      renderSponsors('all', forceFooterAnim);
+      return;
+    }
+
+    if (mode === 'bumper') {
+      contentStage.innerHTML = `
+        <div class="bumper-view">
+          <span class="bumper-kicker anim-up" style="--d: 40ms;">حفل التدشين الرسمي</span>
+          <h1 class="bumper-title anim-up" style="--d: 120ms;">${esc(slide.title || 'حفل تدشين تطبيق غدير الرياضية')}</h1>
+          ${slide.subtitle ? `<div class="bumper-sub anim-up" style="--d: 200ms;">${esc(slide.subtitle)}</div>` : ''}
+          <div class="bumper-line anim-line" style="--d: 260ms;"></div>
+          <div class="bumper-meta anim-up" style="--d: 310ms;">
+            <span>الاثنين ١٤ ديسمبر ٢٠٢٦م</span>
+            <span class="dot">•</span>
+            <span>نادي غدير بمركز التميز</span>
+          </div>
+        </div>`;
+      // Bumper ALWAYS displays all 3 sponsor rows cleanly underneath the big event title
+      renderSponsors('all', true);
+      return;
+    }
+
+    if (mode === 'launch') {
+      contentStage.innerHTML = `
+        <div class="launch-view">
+          <div class="launch-orbit anim-scale" style="--d: 60ms;">
+            <div class="launch-ring"></div>
+            <div class="launch-ring r2"></div>
+            <div class="launch-card"><img src="assets/ghadeer_emblem_white.png" alt="غدير"></div>
+            <div class="launch-rocket">${window.GHADEER_DATA.icons['rocket-launch']}</div>
+          </div>
+          ${slide.badge ? `<div class="launch-pill anim-up" style="--d: 180ms;">${esc(slide.badge)}</div>` : ''}
+          <h1 class="launch-title anim-up" style="--d: 260ms;">${esc(slide.title)}</h1>
+          ${slide.subtitle ? `<div class="launch-sub anim-up" style="--d: 340ms;">${esc(slide.subtitle)}</div>` : ''}
+        </div>`;
+      renderSponsors('hidden', false);
+      return;
+    }
+
+    if (mode === 'outro') {
+      contentStage.innerHTML = `
+        <div class="outro-view">
+          <img src="assets/ghadeer_club_white.png" alt="غدير" class="outro-logo anim-scale" style="--d: 60ms;">
+          <div class="outro-line anim-line" style="--d: 180ms;"></div>
+          <h1 class="outro-title anim-up" style="--d: 240ms;">${esc(slide.title)}</h1>
+          ${slide.subtitle ? `<div class="outro-sub anim-up" style="--d: 330ms;">${esc(slide.subtitle)}</div>` : ''}
+          <div class="outro-dock anim-up" style="--d: 420ms;">
+            <img src="assets/header_community_activities.png" class="d-ca" alt="فعاليات المجتمع">
+            <div class="d-sep"></div>
+            <img src="assets/ghadeer_crimson.png" class="d-gh" alt="غدير">
+            <div class="d-sep"></div>
+            <img src="assets/sponsors/01_tamayoz.png" class="d-tm" alt="مركز التميز">
+          </div>
+        </div>`;
+      renderSponsors('hidden', false);
+      return;
+    }
+
+    // STANDARD SEGMENT — AUTO-ADAPTS: WITH PHOTO (2-COL) OR WITHOUT PHOTO (DEAD-CENTER!)
+    const hasPhoto = Boolean(slide.photo && slide.photo.trim());
+    if (hasPhoto) {
+      const posCls = slide.photoPos === 'center' ? 'pos-center' : 'pos-top';
+      contentStage.innerHTML = `
+        <div class="seg-with-photo">
+          <div class="sp-text-col">
+            ${slide.badge ? `<div class="seg-badge anim-up" style="--d: 60ms;">${iconSvg}<span>${esc(slide.badge)}</span></div>` : ''}
+            <h1 class="sp-title anim-up" style="--d: 150ms;">${esc(slide.title)}</h1>
+            <div class="sp-accent-line anim-line-rtl" style="--d: 230ms;"></div>
+            ${slide.speakerName ? `<div class="sp-name anim-up" style="--d: 280ms;">${esc(slide.speakerName)}</div>` : ''}
+            ${slide.speakerRole ? `<div class="sp-role anim-up" style="--d: 350ms;">${esc(slide.speakerRole)}</div>` : ''}
+            ${!slide.speakerName && slide.subtitle ? `<div class="sp-role anim-up" style="--d: 280ms;">${esc(slide.subtitle)}</div>` : ''}
+          </div>
+          <div class="sp-photo-col">
+            <div class="photo-shell">
+              <div class="photo-halo"></div>
+              <div class="photo-halo-2"></div>
+              <div class="photo-frame">
+                <img src="${esc(slide.photo)}" alt="${esc(slide.title)}" class="${posCls}">
+                <div class="photo-corner-bar"></div>
+              </div>
+            </div>
+          </div>
+        </div>`;
+    } else {
+      // NO PHOTO -> PURE SIMPLE DEAD-CENTER COMPOSITION!
+      contentStage.innerHTML = `
+        <div class="seg-centered">
+          <div class="icon-orbit anim-scale" style="--d: 40ms;">
+            <div class="icon-pulse"></div>
+            <div class="icon-pulse p2"></div>
+            <div class="icon-squircle">${iconSvg}</div>
+          </div>
+          ${slide.badge ? `<div class="seg-badge anim-up" style="--d: 140ms;"><span>${esc(slide.badge)}</span></div>` : ''}
+          <h1 class="seg-title-center anim-up" style="--d: 220ms;">${esc(slide.title)}</h1>
+          <div class="seg-accent-center anim-line" style="--d: 290ms;"></div>
+          ${slide.speakerName ? `<div class="seg-speaker-center anim-up" style="--d: 330ms;">${esc(slide.speakerName)}</div>` : ''}
+          ${slide.speakerRole ? `<div class="seg-sub-center anim-up" style="--d: 390ms;">${esc(slide.speakerRole)}</div>` : ''}
+          ${!slide.speakerName && slide.subtitle ? `<div class="seg-sub-center anim-up" style="--d: 340ms;">${esc(slide.subtitle)}</div>` : ''}
+        </div>`;
+    }
+
+    renderSponsors(sponsorMode, forceFooterAnim);
+  }
+
+  // 6. Smooth Transition Controller
+  let transitionLock = null;
+  function showState(next, animateTransition = true) {
+    state = { ...state, ...next };
+    if (!animateTransition || isPreview) {
+      renderSlideImmediate(state.slide, state.sponsorMode, true);
+      return;
+    }
+
+    clearTimeout(transitionLock);
+    if (state.transitionMode === 'curtain') {
+      curtain.classList.remove('sweeping');
+      void curtain.offsetWidth;
+      curtain.classList.add('sweeping');
+      transitionLock = setTimeout(() => {
+        renderSlideImmediate(state.slide, state.sponsorMode, true);
+      }, 420);
+    } else {
+      fadeVeil.style.background = state.slide.mode === 'launch' ? '#B40836'
+        : (state.slide.mode === 'outro' ? '#19181E' : '#FFFFFF');
+      fadeVeil.classList.add('on');
+      transitionLock = setTimeout(() => {
+        renderSlideImmediate(state.slide, state.sponsorMode, true);
+        fadeVeil.classList.remove('on');
+      }, 280);
+    }
+  }
+
+  // 7. Celebration Light-Burst Particles for App Launch Moment
+  const fxCanvas = document.getElementById('fx-canvas');
+  const fxCtx = fxCanvas.getContext('2d');
+  let particles = [];
+  let fxRaf = null;
+
+  function triggerCelebration() {
+    const colors = ['#FFFFFF', '#FFD8E2', '#EA2546', '#F9C767', '#FFE8A3'];
+    for (let i = 0; i < 140; i++) {
+      const ang = Math.random() * Math.PI * 2;
+      const spd = 4 + Math.random() * 14;
+      particles.push({
+        x: 960, y: 460,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd - 3.5,
+        size: 4 + Math.random() * 8,
+        color: colors[i % colors.length],
+        alpha: 1,
+        decay: 0.009 + Math.random() * 0.008,
+        rot: Math.random() * 360,
+        vrot: (Math.random() - 0.5) * 10,
+      });
+    }
+    if (!fxRaf) loopFX();
+  }
+
+  function loopFX() {
+    fxCtx.clearRect(0, 0, 1920, 1080);
+    particles = particles.filter(p => p.alpha > 0.02);
+    for (const p of particles) {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.16;
+      p.vx *= 0.985;
+      p.rot += p.vrot;
+      p.alpha -= p.decay;
+      fxCtx.save();
+      fxCtx.globalAlpha = Math.max(0, p.alpha);
+      fxCtx.translate(p.x, p.y);
+      fxCtx.rotate((p.rot * Math.PI) / 180);
+      fxCtx.fillStyle = p.color;
+      fxCtx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.66);
+      fxCtx.restore();
+    }
+    if (particles.length > 0) {
+      fxRaf = requestAnimationFrame(loopFX);
+    } else {
+      fxRaf = null;
+      fxCtx.clearRect(0, 0, 1920, 1080);
+    }
+  }
+
+  // 8. Dual-Channel Live Receiver (Direct postMessage for file:// + BroadcastChannel!)
+  function handleIncoming(msg) {
+    if (!msg || typeof msg !== 'object') return;
+    if (msg.type === 'SHOW_SLIDE') {
+      showState({
+        slide: msg.slide,
+        sponsorMode: msg.sponsorMode || state.sponsorMode,
+        transitionMode: msg.transitionMode || state.transitionMode,
+      }, msg.animate !== false);
+    } else if (msg.type === 'UPDATE_SETTINGS') {
+      state.sponsorMode = msg.sponsorMode || state.sponsorMode;
+      state.transitionMode = msg.transitionMode || state.transitionMode;
+      if (state.slide.mode === 'segment') {
+        renderSponsors(state.sponsorMode, true);
+      }
+    } else if (msg.type === 'REPLAY_ANIM') {
+      renderSlideImmediate(state.slide, state.sponsorMode, true);
+    } else if (msg.type === 'CELEBRATE') {
+      triggerCelebration();
+    }
+  }
+
+  window.addEventListener('message', (e) => handleIncoming(e.data));
+  try {
+    const bc = new BroadcastChannel('ghadeer_stage_v1');
+    bc.onmessage = (e) => handleIncoming(e.data);
+  } catch (_) {}
+
+  // Expose direct API for automated testing / iframe control
+  window.STAGE_API = { handleIncoming, triggerCelebration };
+
+  // Fullscreen & Mouse Auto-Hide UX
+  let mouseTimer = null;
+  function pokeMouse() {
+    if (isPreview) return;
+    document.body.classList.add('mouse-active');
+    clearTimeout(mouseTimer);
+    mouseTimer = setTimeout(() => document.body.classList.remove('mouse-active'), 2200);
+  }
+  window.addEventListener('mousemove', pokeMouse);
+  function toggleFS() {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen?.().catch(() => {});
+    } else {
+      document.exitFullscreen?.().catch(() => {});
+    }
+  }
+  document.getElementById('btn-fs').addEventListener('click', toggleFS);
+  if (!isPreview) {
+    stage.addEventListener('dblclick', toggleFS);
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'f' || e.key === 'F') toggleFS();
+    });
+  }
+
+  // Initial render + notify opener Control Room immediately
+  renderSlideImmediate(state.slide, state.sponsorMode, true);
+  if (window.opener && !isPreview) {
+    try { window.opener.postMessage({ type: 'SCREEN_READY' }, '*'); } catch (_) {}
+  }
+})();
+</script>
+</body>
+</html>
