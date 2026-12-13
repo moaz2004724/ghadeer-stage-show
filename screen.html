@@ -292,11 +292,29 @@
     color: var(--crimson);
     line-height: 1.4;
   }
+  .sp-name.with-quote {
+    font-size: 24px;
+    font-weight: 700;
+  }
   .sp-role {
     font-size: 23px;
     font-weight: 500;
     color: var(--muted);
     line-height: 1.55;
+    white-space: pre-line;
+  }
+  .sp-quote {
+    margin-top: 6px;
+    background: #FDF5F7;
+    border: 1.5px solid #EDD1DA;
+    border-right: 6px solid var(--crimson);
+    border-radius: 20px;
+    padding: 22px 28px;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--charcoal);
+    line-height: 1.58;
+    max-width: 860px;
     white-space: pre-line;
   }
 
@@ -1103,9 +1121,10 @@
             ${slide.badge ? `<div class="seg-badge anim-up" style="--d: 60ms;">${iconSvg}<span>${esc(slide.badge)}</span></div>` : ''}
             <h1 class="sp-title anim-up" style="--d: 150ms;">${esc(slide.title)}</h1>
             <div class="sp-accent-line anim-line-rtl" style="--d: 230ms;"></div>
-            ${slide.speakerName ? `<div class="sp-name anim-up" style="--d: 280ms;">${esc(slide.speakerName)}</div>` : ''}
-            ${slide.speakerRole ? `<div class="sp-role anim-up" style="--d: 350ms;">${esc(slide.speakerRole)}</div>` : ''}
+            ${slide.speakerName ? `<div class="sp-name ${slide.quote ? 'with-quote' : ''} anim-up" style="--d: 280ms;">${esc(slide.speakerName)}</div>` : ''}
+            ${slide.speakerRole ? `<div class="sp-role anim-up" style="--d: 340ms;">${esc(slide.speakerRole)}</div>` : ''}
             ${!slide.speakerName && slide.subtitle ? `<div class="sp-role anim-up" style="--d: 280ms;">${esc(slide.subtitle)}</div>` : ''}
+            ${slide.quote ? `<div class="sp-quote anim-up" style="--d: 360ms;">${esc(slide.quote)}</div>` : ''}
           </div>
           <div class="sp-photo-col">
             <div class="photo-shell">

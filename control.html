@@ -575,6 +575,11 @@
           <textarea id="ed-speaker-role" style="min-height: 52px;" placeholder="مثال: شريك التنظيم والمبادرات المجتمعية"></textarea>
         </div>
 
+        <div class="field">
+          <label>نص كلمة المتحدث / البطل (اختياري — يظهر في بطاقة كلمة بارزة)</label>
+          <textarea id="ed-quote" style="min-height: 58px;" placeholder="مثال: «أول تطبيق رياضي يحتوينا...»"></textarea>
+        </div>
+
         <div class="field" id="icon-field">
           <label>الأيقونة المتحركة (تظهر تلقائياً عند عدم وجود صورة)</label>
           <select id="ed-icon"></select>
@@ -654,6 +659,7 @@
   const edTitle = document.getElementById('ed-title');
   const edSpeakerName = document.getElementById('ed-speaker-name');
   const edSpeakerRole = document.getElementById('ed-speaker-role');
+  const edQuote = document.getElementById('ed-quote');
   const edIcon = document.getElementById('ed-icon');
   const edPhotoThumb = document.getElementById('ed-photo-thumb');
   const edPhotoEmpty = document.getElementById('ed-photo-empty');
@@ -758,7 +764,7 @@
           ${s.id === liveId ? '<span class="live-chip">على الهواء</span>' : ''}
         </div>
         <div class="si-title">${s.title || '(بدون عنوان)'}</div>
-        ${(s.speakerName || s.subtitle) ? `<div class="si-sub">${s.speakerName || s.subtitle}</div>` : ''}
+        ${(s.quote || s.speakerName || s.subtitle) ? `<div class="si-sub">${s.quote || s.speakerName || s.subtitle}</div>` : ''}
         <div class="si-controls">
           <button class="btn btn-sm ${s.id === liveId ? 'btn-primary' : ''}" data-act="live">◉ بث مباشر</button>
           <div class="si-order-btns">
@@ -818,6 +824,7 @@
     edTitle.value = s.title || '';
     edSpeakerName.value = s.speakerName || s.subtitle || '';
     edSpeakerRole.value = s.speakerRole || '';
+    edQuote.value = s.quote || '';
     edIcon.value = s.icon || 'sparkle';
     edStatus.textContent = `شريحة #${selectedIdx + 1}`;
     updatePhotoPreviewUI(s.photo || '', s.photoPos || 'top');
@@ -857,6 +864,7 @@
       s.speakerName = '';
       s.speakerRole = '';
     }
+    s.quote = edQuote.value.trim();
     s.icon = edIcon.value;
     saveState();
     renderList();
