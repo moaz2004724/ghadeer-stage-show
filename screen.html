@@ -314,8 +314,21 @@
     font-weight: 700;
     color: var(--charcoal);
     line-height: 1.58;
-    max-width: 860px;
+    max-width: 880px;
     white-space: pre-line;
+  }
+  .sp-quote.multi-q {
+    font-size: 26.5px;
+    line-height: 1.52;
+    padding: 18px 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+  }
+  .sp-quote-sep {
+    width: 100%;
+    height: 1.5px;
+    background: #EDD1DA;
   }
 
   .sp-photo-col {
@@ -1124,7 +1137,9 @@
             ${slide.speakerName ? `<div class="sp-name ${slide.quote ? 'with-quote' : ''} anim-up" style="--d: 280ms;">${esc(slide.speakerName)}</div>` : ''}
             ${slide.speakerRole ? `<div class="sp-role anim-up" style="--d: 340ms;">${esc(slide.speakerRole)}</div>` : ''}
             ${!slide.speakerName && slide.subtitle ? `<div class="sp-role anim-up" style="--d: 280ms;">${esc(slide.subtitle)}</div>` : ''}
-            ${slide.quote ? `<div class="sp-quote anim-up" style="--d: 360ms;">${esc(slide.quote)}</div>` : ''}
+            ${slide.quote ? (slide.quote.includes('\n\n')
+              ? `<div class="sp-quote multi-q anim-up" style="--d: 360ms;">${slide.quote.split(/\n\s*\n/).map(p => `<div>${esc(p.trim())}</div>`).join('<div class="sp-quote-sep"></div>')}</div>`
+              : `<div class="sp-quote anim-up" style="--d: 360ms;">${esc(slide.quote)}</div>`) : ''}
           </div>
           <div class="sp-photo-col">
             <div class="photo-shell">
